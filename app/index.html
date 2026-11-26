@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title id="page-title">Ringkasan — Dompet Keluarga Rahmawati</title>
+<meta name="description" content="Dompet Keluarga Rahmawati: anggaran rumah tangga November 2026, transaksi, tujuan tabungan, tagihan, dan kalkulator 50/30/20. Semua tersimpan di perangkat ini.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="budget.js" defer></script>
+<script src="charts.js" defer></script>
+<script src="views.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">Rp</span>
+      <div>
+        <p class="brand-name">Dompet Keluarga</p>
+        <p class="brand-sub" id="household-name">Keluarga Rahmawati</p>
+      </div>
+    </div>
+    <p class="header-meta" id="household-meta">November 2026 · Jakarta Selatan</p>
+  </div>
+  <nav class="main-nav" aria-label="Bagian utama">
+    <a href="#/ringkasan" data-route="ringkasan">Ringkasan</a>
+    <a href="#/transaksi" data-route="transaksi">Transaksi</a>
+    <a href="#/anggaran" data-route="anggaran">Anggaran</a>
+    <a href="#/tujuan" data-route="tujuan">Tujuan</a>
+    <a href="#/tagihan" data-route="tagihan">Tagihan</a>
+    <a href="#/kalkulator" data-route="kalkulator">Kalkulator 50/30/20</a>
+  </nav>
+</header>
+
+<main>
+  <section id="view-ringkasan" class="view" aria-label="Ringkasan">
+    <div class="hero">
+      <h1>Uang keluarga, terlihat jelas dalam satu halaman.</h1>
+      <p>Anggaran November 2026 untuk Budi, Sari, dan Nara. Pemasukan Rp13.550.000, pengeluaran tercatat Rp7.777.000, dan setiap rupiah punya kategori. Data contoh ini tersimpan di perangkat Anda — ubah sesukanya, tidak ada yang terkirim ke mana pun.</p>
+      <p class="hero-actions"><a class="btn" href="#/transaksi">Catat transaksi</a> <a class="btn btn-ghost" href="#/anggaran">Periksa anggaran</a></p>
+    </div>
+    <div id="dashboard"></div>
+  </section>
+
+  <section id="view-transaksi" class="view" aria-label="Transaksi" hidden>
+    <div class="page-head">
+      <h1>Transaksi</h1>
+      <p>Semua pemasukan dan pengeluaran November 2026. Tambah yang baru, saring berdasarkan kategori, cari berdasarkan keterangan, atau hapus yang salah catat. Total di Ringkasan ikut berubah seketika.</p>
+    </div>
+    <div class="two-col">
+      <form id="tx-form" class="panel form-panel">
+        <h2>Tambah transaksi</h2>
+        <label>Tanggal <input type="date" name="tx-date" value="2026-11-26" required></label>
+        <label>Jenis
+          <select name="tx-kind">
+            <option value="out">Pengeluaran</option>
+            <option value="in">Pemasukan</option>
+          </select>
+        </label>
+        <label>Kategori <select name="tx-category" id="tx-category"></select></label>
+        <label>Keterangan <input type="text" name="tx-note" placeholder="Contoh: Belanja sayur di pasar" maxlength="80" required></label>
+        <label>Jumlah (Rp) <input type="number" name="tx-amount" min="1" placeholder="150000" required></label>
+        <button class="btn" type="submit">Simpan transaksi</button>
+        <p class="status" id="tx-status" role="status"></p>
+        <p class="hint">Untuk pemasukan, kategori otomatis menjadi Pemasukan.</p>
+      </form>
+      <section class="panel">
+        <h2>Saring &amp; cari</h2>
+        <div class="filter-grid">
+          <label>Kategori <select id="filter-category"></select></label>
+          <label>Jenis
+            <select id="filter-kind">
+              <option value="semua">Semua</option>
+              <option value="out">Pengeluaran</option>
+              <option value="in">Pemasukan</option>
+            </select>
+          </label>
+          <label>Cari keterangan <input type="search" id="filter-search" placeholder="Contoh: listrik, pasar, SPP"></label>
+        </div>
+        <p class="hint" id="tx-count"></p>
+      </section>
+    </div>
+    <section class="panel">
+      <h2>Daftar transaksi</h2>
+      <div id="tx-list-wrap"></div>
+    </section>
+  </section>
+
+  <section id="view-anggaran" class="view" aria-label="Anggaran" hidden>
+    <div class="page-head">
+      <h1>Anggaran per kategori</h1>
+      <p>Delapan kategori, total anggaran Rp10.000.000 sebulan. Dua kategori sudah melewati batasnya bulan ini — Kesehatan dan Pakaian — dan ditandai merah di bawah.</p>
+      <p class="hint" id="budget-total-line"></p>
+    </div>
+    <div id="budget-cards" class="budget-grid"></div>
+    <section class="panel">
+      <h2>Ubah anggaran</h2>
+      <p>Naikkan atau turunkan batas tiap kategori, lalu simpan. Batang di atas dan Ringkasan ikut berubah.</p>
+      <form id="budget-form">
+        <div id="budget-edit-fields" class="edit-grid"></div>
+        <p><button class="btn" type="submit">Simpan anggaran</button>
+        <button class="btn btn-ghost" type="button" id="reset-data">Kembalikan data contoh</button></p>
+        <p class="status" id="budget-status" role="status"></p>
+      </form>
+    </section>
+  </section>
+
+  <section id="view-tujuan" class="view" aria-label="Tujuan tabungan" hidden>
+    <div class="page-head">
+      <h1>Tujuan tabungan</h1>
+      <p>Tiga tujuan keluarga: dana darurat yang hampir dua pertiga jalan, liburan ke Yogyakarta, dan laptop belajar Nara. Tambah setoran dan lihat batangnya bergerak.</p>
+      <p class="hint" id="goal-total-line"></p>
+    </div>
+    <div id="goal-cards" class="goal-grid"></div>
+    <div class="two-col">
+      <form id="goal-form" class="panel form-panel">
+        <h2>Tambah setoran</h2>
+        <label>Tujuan <select name="goal-select" id="goal-select"></select></label>
+        <label>Jumlah setoran (Rp) <input type="number" name="goal-amount" min="1" placeholder="250000" required></label>
+        <button class="btn" type="submit">Tambah ke tujuan</button>
+        <p class="status" id="goal-status" role="status"></p>
+      </form>
+      <form id="new-goal-form" class="panel form-panel">
+        <h2>Buat tujuan baru</h2>
+        <label>Nama tujuan <input type="text" name="new-goal-name" placeholder="Contoh: Renovasi dapur" maxlength="60" required></label>
+        <label>Keterangan <input type="text" name="new-goal-detail" placeholder="Untuk apa tujuan ini?" maxlength="80"></label>
+        <label>Target (Rp) <input type="number" name="new-goal-target" min="1" placeholder="3000000" required></label>
+        <button class="btn" type="submit">Buat tujuan</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-tagihan" class="view" aria-label="Tagihan dan pengingat" hidden>
+    <div class="page-head">
+      <h1>Tagihan &amp; pengingat</h1>
+      <p>Tagihan Desember yang sudah diketahui, diurutkan dari yang paling dekat jatuh temponya. Tandai lunas begitu dibayar — ringkasannya langsung berubah.</p>
+      <p class="hint" id="bill-summary"></p>
+    </div>
+    <div class="two-col">
+      <section class="panel">
+        <h2>Daftar tagihan</h2>
+        <ul id="bill-list" class="bill-list"></ul>
+      </section>
+      <form id="bill-form" class="panel form-panel">
+        <h2>Tambah tagihan</h2>
+        <label>Nama tagihan <input type="text" name="bill-name" placeholder="Contoh: Langganan air galon" maxlength="60" required></label>
+        <label>Jumlah (Rp) <input type="number" name="bill-amount" min="1" placeholder="120000" required></label>
+        <label>Jatuh tempo <input type="date" name="bill-due" value="2026-12-20" required></label>
+        <button class="btn" type="submit">Tambah tagihan</button>
+        <p class="status" id="bill-status" role="status"></p>
+        <p class="hint">Pengingat praktis: bayar SPP dan internet sebelum tanggal 10 agar tidak kena denda dan layanan tidak terganggu.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-kalkulator" class="view" aria-label="Kalkulator 50/30/20" hidden>
+    <div class="page-head">
+      <h1>Kalkulator 50/30/20</h1>
+      <p>Aturan sederhana: 50% pemasukan untuk kebutuhan, 30% untuk keinginan, 20% untuk tabungan. Masukkan pemasukan keluarga dan ubah persentasenya — hasilnya dihitung langsung, lalu dibandingkan dengan pengeluaran nyata bulan ini.</p>
+    </div>
+    <div class="two-col">
+      <section class="panel form-panel">
+        <h2>Angka Anda</h2>
+        <label>Pemasukan sebulan (Rp) <input type="number" id="calc-income" min="0" value="13550000"></label>
+        <div class="pct-grid">
+          <label>Kebutuhan (%) <input type="number" id="calc-need" min="0" max="100" value="50"></label>
+          <label>Keinginan (%) <input type="number" id="calc-want" min="0" max="100" value="30"></label>
+          <label>Tabungan (%) <input type="number" id="calc-save" min="0" max="100" value="20"></label>
+        </div>
+        <p><button class="btn btn-ghost" type="button" id="calc-reset">Kembalikan ke 50/30/20</button></p>
+        <p class="status" id="calc-warning" role="status"></p>
+      </section>
+      <section class="panel">
+        <h2>Hasil pembagian</h2>
+        <ul class="rank-list calc-results">
+          <li><span>Kebutuhan</span><strong id="calc-need-result">—</strong></li>
+          <li><span>Keinginan</span><strong id="calc-want-result">—</strong></li>
+          <li><span>Tabungan &amp; utang</span><strong id="calc-save-result">—</strong></li>
+        </ul>
+        <h2>Nyata bulan ini</h2>
+        <ul class="rank-list">
+          <li><span>Kebutuhan (makanan, rumah, transport, pendidikan, kesehatan)</span><strong id="calc-actual-need">—</strong></li>
+          <li><span>Keinginan (hiburan, pakaian, lainnya)</span><strong id="calc-actual-want">—</strong></li>
+          <li><span>Sisa uang (bisa ditabung)</span><strong id="calc-actual-save">—</strong></li>
+        </ul>
+        <p class="hint">Bulan ini kebutuhan nyata keluarga masih di bawah jatah 50%, jadi ada ruang untuk menambah setoran dana darurat tanpa mengurangi kebutuhan pokok.</p>
+      </section>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Dompet Keluarga</strong> — dibuat untuk Keluarga Rahmawati, November 2026. Bekerja luring dari berkasnya sendiri; perubahan tersimpan di peramban perangkat ini dan tidak dikirim ke mana pun.</p>
+  <nav aria-label="Bagian utama di kaki halaman">
+    <a href="#/ringkasan">Ringkasan</a> · <a href="#/transaksi">Transaksi</a> · <a href="#/anggaran">Anggaran</a> · <a href="#/tujuan">Tujuan</a> · <a href="#/tagihan">Tagihan</a> · <a href="#/kalkulator">Kalkulator 50/30/20</a>
+  </nav>
+</footer>
+</body>
+</html>
